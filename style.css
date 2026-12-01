@@ -1,203 +1,3574 @@
-.ap {
-    padding: 90px 5%;
-    background: #f7f5f0;
+/* =====================================================================
+   PEAK POTENTIA  —  style.css   (ek hi file, saaf aur order mein)
+
+   Isme ab sections.css ki zaroorat NAHI hai. index.html se ye line hata dein:
+   <link rel="stylesheet" href="sections.css">
+
+   KAHAN KYA MILEGA (Ctrl+F karke section ka naam dhundhein):
+     0. VARIABLES  ← logo size, colours, text size, hero height yahin se badlein
+     1. BASE       (reset, text, buttons)
+     2. TOP BAR
+     3. NAVBAR
+     4. NOTICE TICKER
+     5. HERO
+     6. SECTION COMMON  (heading, subheading, split layout)
+     7. SUCCESS STATS
+     8. ABOUT
+     9. LOGO ROWS  (universities + competitions)
+    10. PROGRAM CARDS
+    11. ACADEMIC RESEARCH
+    12. INTERNATIONAL ESSAY COMPETITIONS
+    13. AP TEST PREPARATION
+    14. CURRICULUM TEACHING
+    15. TEAM
+    16. CALL TO ACTION
+    17. FOOTER
+    18. BIG SCREENS + ACCESSIBILITY
+
+   Har section ke neeche usi ka mobile/tablet (@media) wala hissa hai.
+   Breakpoints: 1000px (tablet) · 900px · 640px (phone) · 480px (chhota phone)
+   ===================================================================== */
+
+
+/* =====================================================================
+   0. VARIABLES  — zyadatar badlav yahin se ho jayenge
+   ===================================================================== */
+:root {
+    /* LOGO ka size */
+    --logo-h: 5.2rem;
+    /* desktop / tablet */
+    --logo-h-mobile: 3.8rem;
+    /* phone */
+
+    /* TEXT */
+    --font: ui-sans-serif, system-ui, sans-serif;
+    --text-size: 16px;
+    /* paragraph, menu, buttons sabka size */
+
+    /* HERO (pehli badi image) ki minimum height */
+    --hero-min-h: clamp(36rem, 92vh, 60rem);
+
+    /* NOTICE patti ki height */
+    --ticker-h: 3.9rem;
+
+    /* Page ki max chaudai */
+    --container: 73.75rem;
+
+    /* COLOURS */
+    --navy: #0f2a44;
+    --navy-2: #173a5c;
+    --gold: #e0a82e;
+    --gold-dark: #b8851a;
+    --crimson: #a3142e;
+    /* chhote accents ke liye */
+    --bg: #ffffff;
+    --tint: #f3f6fa;
+    /* halka neela background */
+    --ink: #16222f;
+    /* mukhya text */
+    --muted: #5b6b7b;
+    /* halka text */
+    --line: #e2e8ef;
+    /* borders */
 }
 
-.ap__inner {
-    max-width: 1100px;
-    margin: 0 auto;
-}
 
-.ap__eyebrow {
-    font-family: 'Newsreader', Georgia, serif;
-    font-weight: 700;
-    font-size: 15px;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    color: #1BA9A0;
-}
-
-/* ---------- Subjects as tags ---------- */
-.ap__subjects {
-    list-style: none;
-    margin: 18px 0 60px;
+/* =====================================================================
+   1. BASE
+   ===================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
     padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+    font-family: var(--font);
 }
 
-.ap__tag {
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.625rem;
+    /* menu click par heading navbar ke peeche na chhupe */
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-size: var(--text-size);
+    line-height: 1.65;
+    color: var(--ink);
+    background: var(--bg);
+    overflow-x: clip;
+    /* side-scroll nahi aane deta */
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+p {
+    margin-bottom: 1rem;
+    color: #33424f;
+}
+
+/* Saare headings h2 hain. Ye unka default size hai; har section apna size neeche badal leta hai */
+h2 {
+    font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -.01em;
+    color: var(--navy);
+    margin-bottom: 1.2rem;
+}
+
+.wrap {
+    width: min(var(--container), calc(100% - 2.5rem));
+    margin-inline: auto;
+}
+
+:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* ---- Buttons ---- */
+.btn {
+    display: inline-block;
+    padding: .8rem 1.5rem;
+    border-radius: 99px;
+    border: 2px solid transparent;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: transform .2s, background .2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.btn-gold:hover {
+    background: #f0b93d;
+}
+
+.btn-navy {
+    background: var(--navy);
+    color: #fff;
+}
+
+.btn-navy:hover {
+    background: var(--navy-2);
+}
+
+.btn-ghost {
+    border-color: rgba(255, 255, 255, .55);
+    color: #fff;
+}
+
+.btn-ghost:hover {
+    background: rgba(255, 255, 255, .12);
+}
+
+
+/* =====================================================================
+   2. TOP BAR  (sabse upar ki dark patti)
+   ===================================================================== */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: .55rem max(1.25rem, 4%);
+    background: var(--navy);
+    color: #fff;
+    font-size: 14px;
+    border-bottom: 3px solid var(--crimson);
+}
+
+.topbar svg {
+    flex: none;
+    width: 1.15em;
+    height: 1.15em;
+}
+
+.topbar-links a {
+    padding: 0 1.1rem;
+    border-left: 1px solid rgba(255, 255, 255, .25);
+    white-space: nowrap;
+}
+
+.topbar a {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
-    padding: 9px 18px 9px 15px;
-    background: #ffffff;
-    border: 1px solid #e2ded4;
-    border-radius: 999px;
-    font-family: 'Work Sans', system-ui, sans-serif;
-    font-size: 15px;
-    color: #3a4048;
-    transition: border-color .2s ease, color .2s ease, transform .15s ease, box-shadow .2s ease;
+    gap: .45rem;
 }
 
-.ap__tag::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #1BA9A0;
-    flex: 0 0 auto;
-    transition: transform .2s ease, background .2s ease;
+.topbar a:hover {
+    color: var(--gold);
 }
 
-.ap__tag:hover {
-    border-color: #1BA9A0;
-    color: #1BA9A0;
-    transform: translateY(-2px);
-    box-shadow: 0 10px 22px -14px rgba(27, 169, 160, .7);
-}
-
-.ap__tag:hover::before {
-    background: #F6C445;
-    transform: scale(1.35);
-}
-
-/* ---------- Approach heading ---------- */
-.ap__head {
-    max-width: 720px;
-}
-
-.ap__title {
-    font-family: 'Newsreader', Georgia, serif;
-    font-weight: 400;
-    font-size: clamp(24px, 3.2vw, 38px);
-    line-height: 1.15;
-    color: #3a4048;
-    margin: 14px 0 12px;
-}
-
-.ap__title em {
-    color: #1BA9A0;
+.topbar-pill {
     font-style: italic;
-}
-
-.ap__lead {
-    font-family: 'Work Sans', system-ui, sans-serif;
-    font-size: 17px;
-    line-height: 1.6;
-    color: #5a6067;
-    margin: 0 0 46px;
-}
-
-/* ---------- Pillars: ascending "steps" ---------- */
-.ap__pillars {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-    align-items: start;
-}
-
-.ap__pillar {
-    position: relative;
-    overflow: hidden;
-    background: #ffffff;
-    border: 1px solid #e8e4da;
-    border-radius: 16px;
-    padding: 30px 26px 28px;
-    transition: transform .3s cubic-bezier(.16, 1, .3, 1), box-shadow .3s ease, border-color .3s ease;
-}
-
-/* staircase climb (rises to the right) — desktop only */
-.ap__pillar:nth-child(1) {
-    transform: translateY(56px);
-}
-
-.ap__pillar:nth-child(2) {
-    transform: translateY(28px);
-}
-
-.ap__pillar:nth-child(3) {
-    transform: translateY(0);
-}
-
-.ap__pillar::before {
-    /* top accent bar */
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    height: 4px;
-    width: 46px;
-    background: #F6C445;
-    border-radius: 0 0 4px 0;
-    transition: width .3s ease, background .3s ease;
-}
-
-.ap__pillar-num {
-    position: absolute;
-    top: 8px;
-    right: 14px;
-    font-family: 'Newsreader', Georgia, serif;
-    font-weight: 500;
-    font-size: 74px;
-    line-height: 1;
-    color: #f0ede4;
-    transition: color .3s ease;
-    pointer-events: none;
-}
-
-.ap__pillar-title {
-    position: relative;
-    font-family: 'Newsreader', Georgia, serif;
     font-weight: 600;
-    font-size: 19px;
-    line-height: 1.25;
-    color: #3a4048;
-    margin: 34px 0 10px;
+    min-width: 0;
 }
 
-.ap__pillar-text {
+.topbar-links {
+    display: flex;
+    align-items: center;
+}
+
+.topbar-links a {
+    padding: 0 1.1rem;
+    border-left: 1px solid rgba(255, 255, 255, .25);
+}
+
+.topbar-links a:first-child {
+    border-left: 0;
+}
+
+@media (max-width: 900px) {
+    .topbar {
+        justify-content: center;
+    }
+
+    .topbar a.topbar-pill {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+
+    .topbar,
+    .topbar a {
+        font-size: 13px;
+    }
+
+    .topbar-links a {
+        padding: 0 .6rem;
+    }
+}
+
+
+/* =====================================================================
+   3. NAVBAR
+   ===================================================================== */
+.nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, .97);
+    backdrop-filter: blur(.625rem);
+    border-bottom: 1px solid var(--line);
+}
+
+.nav-in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4.875rem;
+}
+
+/* Logo (size :root ke --logo-h se badlta hai) */
+.brand {
+    display: inline-flex;
+    align-items: center;
+}
+
+.brand img {
+    height: var(--logo-h);
+    width: auto;
+    max-width: none;
+}
+
+/* Menu */
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    font-weight: 500;
+}
+
+.menu>a:not(.btn):hover,
+.dd-btn:hover {
+    color: var(--gold-dark);
+}
+
+/* Dropdown (About Us / Peak Programs / Login) */
+.dd {
     position: relative;
-    font-family: 'Work Sans', system-ui, sans-serif;
-    font-size: 14px;
-    line-height: 1.6;
-    color: #5a6067;
+}
+
+.dd-btn {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .4rem 0;
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+}
+
+.dd-btn::after {
+    /* chhota neeche wala teer */
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translateY(-2px);
+}
+
+.dd-list {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: -1rem;
+    min-width: 13.75rem;
+    padding: .5rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--crimson);
+    border-radius: 0 0 .75rem .75rem;
+    box-shadow: 0 1.125rem 2.5rem rgba(15, 42, 68, .14);
+}
+
+.dd:hover .dd-list,
+.dd:focus-within .dd-list,
+.dd.open .dd-list {
+    display: block;
+}
+
+.dd-list a {
+    display: block;
+    padding: .55rem .9rem;
+    border-radius: 8px;
+}
+
+.dd-list a:hover {
+    background: var(--tint);
+}
+
+/* Hamburger (sirf phone/tablet par) */
+.burger {
+    display: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.burger span {
+    display: block;
+    height: 2px;
+    margin: 6px 9px;
+    background: var(--navy);
+    transition: .25s;
+}
+
+.burger[aria-expanded=true] span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.burger[aria-expanded=true] span:nth-child(2) {
+    opacity: 0;
+}
+
+.burger[aria-expanded=true] span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+@media (max-width: 1000px) {
+    .burger {
+        display: block;
+    }
+
+    .menu {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        max-height: calc(100vh - 7.5rem);
+        overflow: auto;
+        padding: .5rem 1.25rem 1.4rem;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 20px 30px rgba(15, 42, 68, .12);
+    }
+
+    .menu.open {
+        display: flex;
+    }
+
+    .menu>a:not(.btn),
+    .dd-btn {
+        width: 100%;
+        justify-content: space-between;
+        padding: .85rem 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .menu .btn {
+        margin-top: 1rem;
+    }
+
+    /* dropdown ab list ki tarah neeche khulta hai (click se) */
+    .dd-list {
+        position: static;
+        padding: 0 0 .4rem 1rem;
+        border: 0;
+        box-shadow: none;
+    }
+
+    .dd:hover .dd-list,
+    .dd:focus-within .dd-list {
+        display: none;
+    }
+
+    .dd.open .dd-list {
+        display: block;
+    }
+}
+
+@media (max-width: 640px) {
+    .brand img {
+        height: var(--logo-h-mobile);
+    }
+}
+
+
+/* =====================================================================
+   4. NOTICE TICKER  (navbar ke neeche ki patti; data notices.js mein hai)
+   ===================================================================== */
+.ticker {
+    position: relative;
+    z-index: 40;
+    background: #fbf0d3;
+    border-bottom: 1px solid #efdb9d;
+}
+
+.ticker-in {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: var(--ticker-h);
+}
+
+.ticker-rows {
+    flex: 1;
+    min-width: 0;
+}
+
+/* lal "NOTICE" tag */
+.ticker-label {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .4rem 1rem;
+    background: var(--crimson);
+    color: #fff;
+    border-radius: 99px;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+}
+
+.ticker-label::before {
+    /* blink karta safed dot */
+    content: "";
+    width: .5rem;
+    height: .5rem;
+    border-radius: 50%;
+    background: #fff;
+    animation: tkPulse 1.6s infinite;
+}
+
+@keyframes tkPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, .7);
+    }
+
+    100% {
+        box-shadow: 0 0 0 .5rem rgba(255, 255, 255, 0);
+    }
+}
+
+/* chalti hui line (speed notices.js mein SPEED se badlti hai) */
+.ticker-view {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+
+.ticker-view::-webkit-scrollbar {
+    display: none;
+}
+
+.ticker-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    /* pehle right kinare se andar aata hai (tkIn), phir lagataar right -> left (tkMove) */
+    animation: tkIn var(--tk-in, 0s) linear 1 both,
+        tkMove var(--tk-dur, 90s) linear var(--tk-in, 0s) infinite;
+}
+
+.ticker-rows:hover .ticker-track,
+.ticker-track:focus-within {
+    animation-play-state: paused;
+}
+
+@keyframes tkIn {
+    from {
+        transform: translateX(var(--tk-vw, 100%));
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes tkMove {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.ticker-track a {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    padding-right: 2.8rem;
+    white-space: nowrap;
+    font-weight: 500;
+    color: var(--navy);
+}
+
+.ticker-track a:hover {
+    color: var(--crimson);
+}
+
+.tk-date {
+    font-weight: 700;
+    color: var(--crimson);
+}
+
+.tk-tag {
+    padding: .1rem .55rem;
+    background: var(--navy);
+    color: var(--gold);
+    border-radius: 99px;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+}
+
+/* "View all" button */
+.ticker-all {
+    flex: none;
+    padding: .1rem 0;
+    background: none;
+    border: 0;
+    border-bottom: 2px solid var(--gold);
+    font-weight: 700;
+    color: var(--navy);
+    cursor: pointer;
+}
+
+.ticker-all:hover {
+    color: var(--crimson);
+}
+
+/* "View all" dabane par khulne wala box */
+.ticker-panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+}
+
+.ticker-panel[hidden] {
+    display: none;
+}
+
+.tp-card {
+    margin-left: auto;
+    width: min(100%, 34rem);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--crimson);
+    border-radius: 0 0 1.1rem 1.1rem;
+    box-shadow: 0 1.5rem 3rem rgba(15, 42, 68, .22);
+}
+
+.tp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .9rem 1.2rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.tp-head h2 {
+    font-size: 1.1rem;
     margin: 0;
 }
 
-.ap__pillar:hover {
-    transform: translateY(-6px);
-    border-color: #cfe9e6;
-    box-shadow: 0 26px 50px -26px rgba(47, 58, 74, .5);
+.tp-head button {
+    background: none;
+    border: 0;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
 }
 
-.ap__pillar:hover::before {
+.tp-head button:hover {
+    color: var(--crimson);
+}
+
+.tp-list {
+    list-style: none;
+    max-height: min(26rem, 65vh);
+    overflow-y: auto;
+    padding: 0 1.2rem;
+    scrollbar-width: thin;
+}
+
+.tp-item {
+    display: grid;
+    grid-template-columns: 3.6rem 1fr;
+    gap: .9rem;
+    padding: 1rem 0;
+    border-bottom: 1px dashed var(--line);
+}
+
+.tp-item:last-child {
+    border-bottom: 0;
+}
+
+.tp-item h2 {
+    font-size: 1.05rem;
+    margin: 0 0 .2rem;
+}
+
+.tp-item p {
+    margin: 0 0 .3rem;
+    color: var(--muted);
+}
+
+.tp-item a {
+    font-weight: 600;
+    color: var(--gold-dark);
+}
+
+.tp-item a:hover {
+    color: var(--crimson);
+    text-decoration: underline;
+}
+
+.tp-date {
+    /* navy date wala box */
+    align-self: start;
+    padding: .45rem 0;
+    background: var(--navy);
+    border-radius: .7rem;
+    text-align: center;
+    line-height: 1.15;
+}
+
+.tp-day {
+    display: block;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.tp-mon {
+    display: block;
+    font-size: .72rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #cfdbe8;
+}
+
+.tp-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin-bottom: .3rem;
+}
+
+/* tags: Admissions / AP / Competitions / Teaching / NEW */
+.nb-tag {
+    padding: .12rem .65rem;
+    background: #fbf0d3;
+    color: var(--gold-dark);
+    border-radius: 99px;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+}
+
+.nb-tag.t-ap {
+    background: #e3ecf6;
+    color: var(--navy-2);
+}
+
+.nb-tag.t-competitions {
+    background: #f9e3e7;
+    color: var(--crimson);
+}
+
+.nb-tag.t-teaching {
+    background: #e6f3ec;
+    color: #1d6b45;
+}
+
+.nb-new {
+    padding: .12rem .65rem;
+    background: var(--crimson);
+    color: #fff;
+    border-radius: 99px;
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+@media (max-width: 640px) {
+    .ticker-in {
+        flex-wrap: wrap;
+        gap: .4rem .6rem;
+        padding: .5rem 0;
+    }
+
+    .ticker-label {
+        order: 1;
+        padding: .25rem .65rem;
+    }
+
+    .ticker-all {
+        order: 2;
+        margin-left: auto;
+    }
+
+    .ticker-rows {
+        order: 3;
+        flex: 1 1 100%;
+    }
+
+    .tk-tag {
+        display: none;
+    }
+
+    .tp-card {
+        width: 100%;
+        border-radius: 0 0 1rem 1rem;
+    }
+}
+
+
+/* =====================================================================
+   5. HERO  (pehli badi image + "We Help You Reach Your Peak")
+   ===================================================================== */
+.hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    min-height: var(--hero-min-h);
+    /* height :root mein badlein */
+    overflow: hidden;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(135deg, var(--navy), #1b4468);
+}
+
+.hero-bg {
+    /* background photo */
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: url(images/hero.jpg) center / cover no-repeat;
+}
+
+.hero-bg img {
     width: 100%;
-    background: #1BA9A0;
+    height: 100%;
+    object-fit: cover;
 }
 
-.ap__pillar:hover .ap__pillar-num {
-    color: #cfeae7;
+.hero::after {
+    /* photo ke upar dark parda */
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(rgba(10, 29, 48, .55), rgba(10, 29, 48, .72));
 }
 
-/* ---------- Responsive ---------- */
-@media (max-width: 860px) {
-    .ap {
-        padding: 64px 6%;
+.hero-in {
+    width: min(61.25rem, calc(100% - 2.5rem));
+    padding: 3.5rem 0;
+}
+
+.hero h2 {
+    margin: 25px 0 1.3rem;
+    font-size: clamp(2.1rem, 6vw, 4.4rem);
+    line-height: 1.12;
+    color: #fff;
+    text-shadow: 0 2px 1.5rem rgba(0, 0, 0, .35);
+}
+
+.hero h2 span {
+    display: block;
+    color: var(--gold);
+}
+
+.hero p {
+    max-width: 42.5rem;
+    margin: 0 auto 2rem;
+    color: #e3ebf3;
+}
+
+.hero-cta {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+@media (max-width: 640px) {
+    .hero-cta .btn {
+        width: 100%;
+        max-width: 18.75rem;
+    }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+
+    /* phone landscape */
+    .hero {
+        min-height: auto;
     }
 
-    .ap__pillars {
+    .hero-in {
+        padding: 2.2rem 0;
+    }
+
+    .hero h2 {
+        font-size: 2rem;
+        margin-bottom: .7rem;
+    }
+
+    .hero p {
+        margin-bottom: 1.2rem;
+    }
+}
+
+
+/* =====================================================================
+   6. SECTION COMMON  (har section ka main heading, subheading, 2-column layout)
+   ===================================================================== */
+.sec {
+    padding: clamp(3.5rem, 8vw, 5rem) 0;
+}
+
+.tint {
+    background: var(--tint);
+}
+
+/* Main heading (jaise "About Us") — beech mein, neeche lal patti */
+.sec-title {
+    margin-bottom: .8rem;
+    font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+    text-align: center;
+}
+
+.sec-title::after {
+    content: "";
+    display: block;
+    width: 2.75rem;
+    height: 4px;
+    margin: .8rem auto 0;
+    background: var(--crimson);
+    border-radius: 2px;
+}
+
+/* Subheading (jaise "Learning that puts the student in charge.") — gold */
+.sec-sub {
+    margin-bottom: .9rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--gold-dark);
+}
+
+.sec-sub.c {
+    margin: -.2rem auto 0;
+    text-align: center;
+}
+
+/* beech wala subheading */
+
+/* Heading ke neeche chhota text */
+.sub {
+    max-width: 40rem;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* Heading aur uske neeche ke block ke beech ki doori */
+.sec-title+.split,
+.sec-title+.comp,
+.sec-title+.teach-top {
+    margin-top: 2.4rem;
+}
+
+/* 2 column layout (left text / right content) */
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+}
+
+.split.top {
+    align-items: start;
+}
+
+.link {
+    font-weight: 600;
+    color: var(--gold-dark);
+}
+
+.link:hover {
+    color: var(--crimson);
+    text-decoration: underline;
+}
+
+/* Dark (navy) section — jaise Academic Research */
+.dark {
+    background: var(--navy);
+    color: #fff;
+}
+
+.dark h2 {
+    color: #fff;
+}
+
+.dark .sec-sub {
+    color: var(--gold);
+}
+
+.dark p {
+    color: #cfdbe8;
+}
+
+@media (max-width: 900px) {
+    .split {
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: 2.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .wrap {
+        width: calc(100% - 2rem);
     }
 
-    .ap__pillar {
-        transform: none !important;
+    .sec {
+        padding: 3rem 0;
+    }
+}
+
+
+/* =====================================================================
+   7. SUCCESS STATS  (400+, 150+ ...)
+   ===================================================================== */
+.metrics {
+    background: var(--tint);
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.2rem;
+    margin-top: 2.5rem;
+}
+
+.stat {
+    padding: 2rem 1.4rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-bottom: 4px solid var(--gold);
+    border-radius: 1.125rem;
+    text-align: center;
+}
+
+.stat:nth-child(4) {
+    border-bottom-color: var(--crimson);
+}
+
+.stat b {
+    display: block;
+    margin-bottom: .6rem;
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    line-height: 1;
+    color: var(--navy);
+}
+
+.stat span {
+    display: block;
+    color: var(--muted);
+}
+
+.note {
+    max-width: 43.75rem;
+    margin: 2rem auto 0;
+    text-align: center;
+    color: var(--muted);
+}
+
+@media (max-width: 900px) {
+    .stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .stat-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================================================
+   8. ABOUT
+   ===================================================================== */
+.about-card {
+    overflow: hidden;
+    border-radius: 1.5rem;
+    border-top: 6px solid var(--crimson);
+}
+
+.about-card img {
+    width: 100%;
+    height: 100%;
+    min-height: 18rem;
+    object-fit: cover;
+}
+
+@media (max-width: 480px) {
+    .about-card {
+        padding: 2.2rem 1.2rem;
+    }
+}
+
+
+/* =====================================================================
+   9. LOGO ROWS  (universities + competitions)
+      Row 1: right -> left   |   Row 2: left -> right   |   (speed: seconds, zyada = dheere)
+   ===================================================================== */
+.uni {
+    overflow: hidden;
+    padding-bottom: 4rem;
+}
+
+.rows {
+    margin-top: 2rem;
+}
+
+.row {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 1.2rem;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.lane {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: toLeft 110s linear infinite;
+    /* row 1 ki speed */
+}
+
+.lane.rev {
+    animation-name: toRight;
+    animation-duration: 125s;
+    /* row 2 ki speed */
+}
+
+.row:hover .lane {
+    animation-play-state: paused;
+}
+
+@keyframes toLeft {
+    from {
+        transform: translateX(0);
     }
 
-    /* mobile par stagger hata do */
-    .ap__subjects {
-        margin-bottom: 46px;
+    to {
+        transform: translateX(-50%);
     }
+}
+
+@keyframes toRight {
+    from {
+        transform: translateX(-50%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+.logo-card {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    width: 14.375rem;
+    height: 14.375rem;
+    margin-right: 1.2rem;
+    padding: 1rem;
+    background: #f6f8fb;
+    border-bottom: 4px solid transparent;
+    border-radius: 1.375rem;
+    text-align: center;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--muted);
+    transition: .25s;
+}
+
+.logo-card:hover {
+    background: #fff;
+    color: var(--navy);
+    border-bottom-color: var(--crimson);
+    box-shadow: 0 .875rem 1.875rem rgba(15, 42, 68, .12);
+    transform: translateY(-4px);
+}
+
+.logo-card img {
+    width: auto;
+    max-width: 10rem;
+    height: 5.75rem;
+    object-fit: contain;
+}
+
+.mono {
+    /* logo na ho to naam ke akshar wala gola */
+    display: grid;
+    place-items: center;
+    /* width: 5.75rem;
+    height: 5.75rem; */
+    /* background: var(--navy); */
+    color: var(--gold);
+    border-radius: 50%;
+    font-size: 1.7rem;
+    font-weight: 600;
+}
+
+@media (max-width: 640px) {
+    .logo-card {
+        width: 10.625rem;
+        height: 11rem;
+        margin-right: .9rem;
+    }
+
+    .logo-card img {
+        height: 4rem;
+    }
+
+    .mono {
+        width: 6rem;
+        height: 6rem;
+        font-size: 1.3rem;
+    }
+}
+
+
+/* =====================================================================
+   10. PROGRAM CARDS  ("Our Winning Ecosystem")
+   ===================================================================== */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.2rem;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: .8rem;
+    padding: 1.4rem 1.4rem 1.6rem;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 1.125rem;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+
+a.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+    box-shadow: 0 1.25rem 2.5rem rgba(15, 42, 68, .12);
+}
+
+.card-img {
+    /* card ki upar wali photo */
+    margin: -1.4rem -1.4rem .9rem;
+    aspect-ratio: 3 / 2;
+    background: var(--tint);
+}
+
+.card-img img {
+    height: 100%;
+    object-fit: cover;
+}
+
+.card h2 {
+    margin: .9rem 0 0;
+    font-size: 1.15rem;
+}
+
+.card p {
+    flex: 1;
+    margin: 0;
+}
+
+.card em {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--gold-dark);
+}
+
+@media (max-width: 1000px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================================================
+   11. ACADEMIC RESEARCH  (dark section + 4 numbered steps)
+   ===================================================================== */
+.steps {
+    list-style: none;
+    counter-reset: s;
+    display: grid;
+    gap: 1rem;
+}
+
+.steps li {
+    counter-increment: s;
+    position: relative;
+    padding: 1.3rem 1.4rem 1.3rem 4.2rem;
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 1rem;
+}
+
+.steps li::before {
+    /* number wala gola */
+    content: counter(s);
+    position: absolute;
+    left: 1.2rem;
+    top: 1.2rem;
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    background: var(--gold);
+    color: var(--navy);
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+.steps li:last-child::before {
+    background: var(--crimson);
+    color: #fff;
+}
+
+.steps h2 {
+    margin-bottom: .2rem;
+    font-size: 1.15rem;
+}
+
+.steps p {
+    margin: 0;
+}
+
+@media (max-width: 480px) {
+    .steps li {
+        padding: 1.2rem 1rem 1.2rem 3.6rem;
+    }
+}
+
+
+/* =====================================================================
+   12. INTERNATIONAL ESSAY COMPETITIONS  (navy panel + 3 numbered points)
+   ===================================================================== */
+.comp {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+    padding: clamp(1.8rem, 5vw, 3.5rem);
+    background: var(--navy);
+    color: #fff;
+    border-left: .5rem solid var(--gold);
+    border-radius: 1.5rem;
+}
+
+.comp h2 {
+    margin-bottom: .5rem;
+    color: #fff;
+}
+
+.comp .comp-tag {
+    margin-bottom: 1.1rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--gold);
+}
+
+.comp p {
+    margin-bottom: 1.6rem;
+    color: #cfdbe8;
+}
+
+.comp-points {
+    list-style: none;
+    counter-reset: c;
+    display: grid;
+    gap: 1rem;
+}
+
+.comp-points li {
+    counter-increment: c;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 1.1rem;
+    padding: 1.1rem 1.3rem;
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 1rem;
+}
+
+.comp-points li::before {
+    /* 01, 02, 03 */
+    content: counter(c, decimal-leading-zero);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--gold);
+}
+
+.comp-points li:last-child::before {
+    color: #ff8da1;
+}
+
+.comp-points h2 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #fff;
+}
+
+@media (max-width: 900px) {
+    .comp {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .comp {
+        border-left-width: .35rem;
+    }
+}
+
+
+/* =====================================================================
+   13. AP TEST PREPARATION
+   ===================================================================== */
+.ap-intro {
+    columns: 2;
+    column-gap: 3rem;
+    max-width: 62rem;
+    margin: 1.8rem auto 3rem;
+}
+
+.ap-intro p {
+    break-inside: avoid;
+}
+
+/* "Six modules per subject..." / "Subjects offered" jaise chhote headings */
+.ap-sub {
+    margin: 0 0 1.2rem;
+    padding-left: .9rem;
+    border-left: 4px solid var(--crimson);
+    font-size: 1.35rem;
+    line-height: 1.2;
+}
+
+.ap-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+    margin-bottom: 3rem;
+    counter-reset: p;
+}
+
+.ap-pillar {
+    counter-increment: p;
+    padding: 1.6rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--gold);
+    border-radius: 1.125rem;
+}
+
+.ap-pillar:nth-child(2) {
+    border-top-color: var(--navy);
+}
+
+.ap-pillar:nth-child(3) {
+    border-top-color: var(--crimson);
+}
+
+.ap-pillar::before {
+    /* 1, 2, 3 wala gola */
+    content: counter(p);
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: 1rem;
+    background: var(--navy);
+    color: var(--gold);
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+.ap-pillar h2 {
+    margin-bottom: .4rem;
+    font-size: 1.2rem;
+}
+
+.ap-pillar p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.ap-subjects {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: .8rem;
+}
+
+.ap-subjects li {
+    padding: .85rem 1rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--gold);
+    border-radius: .75rem;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+.ap-subjects li:nth-child(4n) {
+    border-left-color: var(--crimson);
+}
+
+@media (max-width: 900px) {
+    .ap-pillars {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 760px) {
+    .ap-intro {
+        columns: 1;
+    }
+}
+
+
+/* =====================================================================
+   14. CURRICULUM TEACHING
+   ===================================================================== */
+.teach-top {
+    display: grid;
+    grid-template-columns: 1.3fr .7fr;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+    margin-bottom: 3rem;
+}
+
+.score {
+    /* navy box mein bada 100% */
+    padding: 2rem 1.5rem;
+    background: var(--navy);
+    border-bottom: .4rem solid var(--crimson);
+    border-radius: 1.5rem;
+    text-align: center;
+}
+
+.score-n {
+    font-size: clamp(3.5rem, 8vw, 5rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--gold);
+}
+
+.score p {
+    margin: .7rem 0 0;
+    color: #cfdbe8;
+}
+
+.teach-sub {
+    /* "Boards covered" / "Subjects we support" */
+    margin: 0 0 1.2rem;
+    padding-left: .9rem;
+    border-left: 4px solid var(--crimson);
+    font-size: 1.35rem;
+    line-height: 1.2;
+}
+
+.boards {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+
+.boards li {
+    padding: 1.4rem .5rem;
+    background: var(--tint);
+    border-bottom: 4px solid var(--gold);
+    border-radius: 1rem;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.boards li:nth-child(3n) {
+    border-bottom-color: var(--crimson);
+}
+
+.subj-list {
+    list-style: none;
+    columns: 4;
+    column-gap: 2rem;
+    padding: 1.5rem 2rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--gold);
+    border-radius: 1.125rem;
+}
+
+.subj-list li {
+    position: relative;
+    padding: .4rem 0 .4rem 1.3rem;
+    break-inside: avoid;
+}
+
+.subj-list li::before {
+    /* lal bullet */
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .95rem;
+    width: .5rem;
+    height: .5rem;
+    background: var(--crimson);
+    border-radius: 50%;
+}
+
+@media (max-width: 1000px) {
+    .subj-list {
+        columns: 3;
+    }
+}
+
+@media (max-width: 900px) {
+    .teach-top {
+        grid-template-columns: 1fr;
+    }
+
+    .boards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+    .subj-list {
+        columns: 2;
+    }
+}
+
+@media (max-width: 480px) {
+    .boards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .subj-list {
+        columns: 1;
+        padding: 1.2rem 1.4rem;
+    }
+}
+
+
+/* =====================================================================
+   15. TEAM  (data script.js / main.js ki TEAM list mein hai)
+   ===================================================================== */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1.4rem;
+    max-width: 60rem;
+    margin-inline: auto;
+}
+
+.member {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: 5px solid var(--crimson);
+    border-radius: 1.125rem;
+    text-align: center;
+}
+
+.member .ph {
+    /* photo ki jagah */
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: #e6edf5;
+}
+
+.member .ph img {
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatar {
+    /* photo na ho to naam ke akshar */
+    display: grid;
+    place-items: center;
+    width: 6rem;
+    height: 6rem;
+    background: var(--navy);
+    color: var(--gold);
+    border-radius: 50%;
+    font-size: 2rem;
+}
+
+.member .info {
+    padding: 1.2rem 1.3rem 1.6rem;
+}
+
+.member h2 {
+    font-size: 1.15rem;
+}
+
+.member .role {
+    margin: .1rem 0 .5rem;
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--crimson);
+}
+
+.member p {
+    margin: 0;
+    color: var(--muted);
+}
+
+
+/* =====================================================================
+   16. CALL TO ACTION  ("Ready to climb?")
+   ===================================================================== */
+.cta {
+    padding: 4.5rem 0;
+    background: linear-gradient(135deg, var(--gold), #f0c04f);
+    text-align: center;
+}
+
+.cta h2 {
+    margin-bottom: .4rem;
+}
+
+.cta p {
+    margin-bottom: 1.6rem;
+    color: var(--navy);
+}
+
+.cta .btn-gold {
+    background: var(--navy);
+    color: #fff;
+}
+
+
+/* =====================================================================
+   17. FOOTER
+   ===================================================================== */
+.foot {
+    padding-top: 4rem;
+    background: #0a1d30;
+    color: #b9c8d8;
+}
+
+.foot-in {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.4fr;
+    gap: 2.5rem;
+    padding-bottom: 3rem;
+}
+
+.foot h2 {
+    display: inline-block;
+    margin-bottom: .9rem;
+    padding-bottom: .4rem;
+    border-bottom: 2px solid var(--crimson);
+    font-size: 1rem;
+    color: #fff;
+}
+
+.foot p {
+    margin-top: 1rem;
+    color: #b9c8d8;
+}
+
+.foot a:not(.brand) {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    margin-bottom: .5rem;
+}
+
+.foot a:not(.brand):hover {
+    color: var(--gold);
+}
+
+.copy {
+    padding: 1.4rem 0;
+    border-top: 1px solid rgba(255, 255, 255, .12);
+}
+
+@media (max-width: 1000px) {
+    .foot-in {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .foot-in {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================================================
+   18. BIG SCREENS + ACCESSIBILITY
+   ===================================================================== */
+/* Bade screens par poora page apne aap bada dikhta hai (rem wali cheezein) */
+@media (min-width: 1600px) {
+    html {
+        font-size: 112.5%;
+    }
+}
+
+@media (min-width: 1900px) {
+    html {
+        font-size: 125%;
+    }
+}
+
+@media (min-width: 2300px) {
+    html {
+        font-size: 150%;
+    }
+}
+
+@media (min-width: 3000px) {
+    html {
+        font-size: 200%;
+    }
+}
+
+/* Touch screen par hover wala uthna band */
+@media (hover: none) {
+
+    a.card:hover,
+    .logo-card:hover {
+        transform: none;
+    }
+}
+
+/* Jin computers par Windows ki "animations kam karo" setting on hai:
+   logo rows bahut dheere chalti hain. Isse hatane ke liye ye poora block delete kar dein. */
+@media (prefers-reduced-motion: reduce) {
+    .lane {
+        animation-duration: 400s;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* =====================================================================
+   NAYA CSS — is poore block ko apni style.css ke ekdam NEECHE (aakhir mein) paste kar dein.
+   Isme ye sab hai:
+     19. CAROUSEL (programs, team, testimonials)
+     20. NAYE PROGRAM SECTIONS (IEO, LSE, JEE, NEET, Class 8-12)
+     21. TEAM CARD + POPUP (modal)
+     22. STUDENT TESTIMONIALS
+     23. NOTICE DETAILS
+   ===================================================================== */
+
+
+/* =====================================================================
+   19. CAROUSEL
+   --cols = ek baar mein kitne cards dikhein (desktop 3, programs 4, tablet 2, phone 1)
+   ===================================================================== */
+.car {
+    --cols: 3;
+    --car-gap: 1.2rem;
+}
+
+.car.c4 {
+    --cols: 4;
+}
+
+.car-track {
+    display: flex;
+    gap: var(--car-gap);
+    overflow-x: auto;
+    padding: .8rem .2rem 1.6rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.car-track::-webkit-scrollbar {
+    display: none;
+}
+
+.car-track>* {
+    flex: 0 0 calc((100% - (var(--cols) - 1) * var(--car-gap)) / var(--cols));
+    min-width: 0;
+    scroll-snap-align: start;
+}
+
+.car-ctrl {
+    display: flex;
+    justify-content: center;
+    gap: .8rem;
+    margin-top: .4rem;
+}
+
+.car-ctrl[hidden] {
+    display: none;
+}
+
+.car-btn {
+    width: 3rem;
+    height: 3rem;
+    background: #fff;
+    border: 2px solid var(--navy);
+    border-radius: 50%;
+    color: var(--navy);
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.car-btn:hover:not(:disabled) {
+    background: var(--navy);
+    color: #fff;
+}
+
+.car-btn:disabled {
+    opacity: .35;
+    cursor: default;
+}
+
+@media (max-width: 1000px) {
+
+    .car,
+    .car.c4 {
+        --cols: 2;
+    }
+}
+
+@media (max-width: 640px) {
+
+    .car,
+    .car.c4 {
+        --cols: 1;
+    }
+}
+
+
+/* =====================================================================
+   20. NAYE PROGRAM SECTIONS  (IEO, LSE, JEE Main, JEE Main + Adv, NEET, Class 8-12)
+   ===================================================================== */
+.prog-box {
+    padding: 1.8rem 1.8rem 1.4rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--gold);
+    border-radius: 1.125rem;
+}
+
+.prog-box h2 {
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+}
+
+.tick-list {
+    list-style: none;
+}
+
+.tick-list li {
+    position: relative;
+    padding: .55rem 0 .55rem 1.5rem;
+    border-bottom: 1px dashed var(--line);
+    color: #33424f;
+}
+
+.tick-list li:last-child {
+    border-bottom: 0;
+}
+
+.tick-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.1rem;
+    width: .55rem;
+    height: .55rem;
+    background: var(--crimson);
+    border-radius: 50%;
+}
+
+
+/* =====================================================================
+   21. TEAM CARD + POPUP
+   ===================================================================== */
+/* purana grid hata kar team ko carousel track bana deta hai */
+.car-track.team-grid {
+    display: flex;
+    max-width: none;
+    margin-inline: 0;
+    grid-template-columns: none;
+}
+
+.member {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform .25s, box-shadow .25s;
+}
+
+.member:hover,
+.member:focus-visible {
+    transform: translateY(-6px);
+    box-shadow: 0 1.25rem 2.5rem rgba(15, 42, 68, .14);
+}
+
+.member .info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.member .bio {
+    flex: 1;
+}
+
+.member .more {
+    margin-top: 1rem;
+    font-weight: 600;
+    color: var(--gold-dark);
+}
+
+.member:hover .more {
+    text-decoration: underline;
+}
+
+.member .more::after {
+    content: " →";
+}
+
+.no-scroll {
+    overflow: hidden;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+    background: rgba(10, 29, 48, .68);
+    overflow-y: auto;
+}
+
+.modal[hidden] {
+    display: none;
+}
+
+.modal-box {
+    position: relative;
+    display: grid;
+    grid-template-columns: 18rem 1fr;
+    width: min(52rem, 100%);
+    max-height: calc(100vh - 2.5rem);
+    overflow: auto;
+    background: #fff;
+    border-top: 5px solid var(--crimson);
+    border-radius: 1.25rem;
+    box-shadow: 0 2rem 4rem rgba(0, 0, 0, .35);
+    animation: mIn .25s ease;
+}
+
+@keyframes mIn {
+    from {
+        opacity: 0;
+        transform: translateY(1rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.modal-x {
+    position: absolute;
+    top: .7rem;
+    right: .8rem;
+    z-index: 2;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: #fff;
+    border: 0;
+    border-radius: 50%;
+    box-shadow: 0 2px .8rem rgba(15, 42, 68, .25);
+    color: var(--navy);
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.modal-x:hover {
+    color: var(--crimson);
+}
+
+.tm-photo {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 18rem;
+    background: #e6edf5;
+}
+
+.tm-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tm-photo .avatar {
+    width: 8rem;
+    height: 8rem;
+    font-size: 2.6rem;
+}
+
+.tm-body {
+    padding: 2.2rem 2.2rem 2.4rem;
+}
+
+.tm-body h2 {
+    margin-bottom: .2rem;
+    padding-right: 2.5rem;
+    font-size: 1.6rem;
+}
+
+.tm-body .role {
+    margin: 0 0 1rem;
+    font-weight: 600;
+    color: var(--crimson);
+}
+
+.tm-details {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: .5rem 1.4rem;
+    margin: 0 0 1.2rem;
+    padding: 1rem 0;
+    border-block: 1px solid var(--line);
+}
+
+.tm-details[hidden] {
+    display: none;
+}
+
+.tm-details dt {
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.tm-details dd {
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.tm-details a:hover {
+    color: var(--crimson);
+    text-decoration: underline;
+}
+
+.tm-bio p {
+    margin-bottom: .9rem;
+}
+
+@media (max-width: 700px) {
+    .modal-box {
+        grid-template-columns: 1fr;
+    }
+
+    .tm-photo {
+        min-height: 0;
+        aspect-ratio: 16 / 10;
+    }
+
+    .tm-body {
+        padding: 1.5rem 1.4rem 1.8rem;
+    }
+
+    .tm-details {
+        grid-template-columns: 1fr;
+        gap: .1rem;
+    }
+
+    .tm-details dd {
+        margin-bottom: .6rem;
+    }
+}
+
+
+/* =====================================================================
+   22. STUDENT TESTIMONIALS
+   ===================================================================== */
+.tcard {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.2rem;
+    padding: 1.8rem 1.6rem 1.4rem;
+    background: var(--tint);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--gold);
+    border-radius: 1.125rem;
+}
+
+.tcard:nth-child(3n+2) {
+    border-top-color: var(--navy);
+}
+
+.tcard:nth-child(3n) {
+    border-top-color: var(--crimson);
+}
+
+.stars {
+    font-size: 1.1rem;
+    letter-spacing: .15em;
+    color: var(--gold-dark);
+}
+
+.tcard blockquote {
+    flex: 1;
+}
+
+.tcard blockquote p {
+    margin: 0;
+    line-height: 1.7;
+}
+
+.tcard figcaption {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+}
+
+.tcard figcaption b {
+    display: block;
+    color: var(--navy);
+}
+
+.tcard figcaption span {
+    display: block;
+    font-size: .9rem;
+    color: var(--muted);
+}
+
+.t-av {
+    flex: none;
+    width: 3.2rem;
+    height: 3.2rem;
+    overflow: hidden;
+    background: var(--navy);
+    border-radius: 50%;
+}
+
+.t-av img {
+    height: 100%;
+    object-fit: cover;
+}
+
+.t-av-i {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    font-weight: 600;
+    color: var(--gold);
+}
+
+
+/* =====================================================================
+   23. NOTICE DETAILS  (ticker se click karne par yahin aata hai)
+   ===================================================================== */
+.nb-tag.t-register {
+    background: #e6f3ec;
+    color: #1d6b45;
+}
+
+/* "Register" tag ka rang */
+
+.nd-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 1.2rem;
+    margin-top: 2.4rem;
+}
+
+.nd-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.6rem;
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-top: 4px solid var(--gold);
+    border-radius: 1.125rem;
+}
+
+.nd-card:target {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(224, 168, 46, .5);
+}
+
+.nd-card h2 {
+    margin-bottom: .6rem;
+    font-size: 1.3rem;
+}
+
+.nd-date {
+    font-size: .85rem;
+    color: #cfdbe8;
+    align-self: center;
+}
+
+.nd-points {
+    list-style: none;
+    margin: 0 0 1.3rem;
+}
+
+.nd-points li {
+    position: relative;
+    padding: .3rem 0 .3rem 1.3rem;
+    color: #e3ebf3;
+}
+
+.nd-points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .85rem;
+    width: .5rem;
+    height: .5rem;
+    background: var(--gold);
+    border-radius: 50%;
+}
+
+.nd-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .7rem;
+    margin-top: auto;
+}
+
+.nd-actions .btn {
+    padding: .6rem 1.2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal-box {
+        animation: none;
+    }
+
+    .car-track {
+        scroll-behavior: auto;
+    }
+}
+
+/* =====================================================================
+   NAYA CSS (update) — pehle wale style-additions.css ke NEECHE, style.css ke aakhir mein paste karein.
+   Pehle wale block ko hatana nahi hai.
+     24. PEAK PROGRAMS DROPDOWN (2 columns, chhota)
+     25. NOTICE POPUP
+     26. NAYE PROGRAM SECTIONS (har ek ka alag layout)
+   ===================================================================== */
+
+
+/* =====================================================================
+   24. PEAK PROGRAMS DROPDOWN — 2 columns, taaki poori list screen mein aaye
+   ===================================================================== */
+@media (min-width: 1001px) {
+    .dd-list.dd-wide {
+        width: 31rem;
+        min-width: 0;
+        max-height: calc(100vh - 9rem);
+        overflow-y: auto;
+    }
+
+    .dd:hover .dd-list.dd-wide,
+    .dd:focus-within .dd-list.dd-wide,
+    .dd.open .dd-list.dd-wide {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: .1rem .4rem;
+    }
+
+    .dd-wide a {
+        padding: .5rem .8rem;
+        font-size: .95rem;
+        line-height: 1.35;
+    }
+}
+
+
+/* =====================================================================
+   25. NOTICE POPUP
+   ===================================================================== */
+.nm-box {
+    display: block;
+    width: min(36rem, 100%);
+}
+
+.nm-body {
+    padding: 2rem 2rem 2.2rem;
+}
+
+.nm-body h2 {
+    margin: .3rem 0 .8rem;
+    padding-right: 2.5rem;
+    font-size: 1.6rem;
+}
+
+.nm-body .nd-date {
+    color: var(--muted);
+}
+
+.nm-points {
+    list-style: none;
+    margin: 0 0 1.4rem;
+}
+
+.nm-points[hidden] {
+    display: none;
+}
+
+.nm-points li {
+    position: relative;
+    padding: .3rem 0 .3rem 1.3rem;
+    color: #33424f;
+}
+
+.nm-points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .85rem;
+    width: .5rem;
+    height: .5rem;
+    background: var(--gold);
+    border-radius: 50%;
+}
+
+.nm-box .btn-ghost {
+    border-color: var(--navy);
+    color: var(--navy);
+}
+
+.nm-box .btn-ghost:hover {
+    background: var(--tint);
+}
+
+@media (max-width: 480px) {
+    .nm-body {
+        padding: 1.5rem 1.3rem 1.8rem;
+    }
+}
+
+
+/* =====================================================================
+   26. NAYE PROGRAM SECTIONS
+   ===================================================================== */
+.pv-img {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    box-shadow: 0 1.2rem 2.4rem rgba(15, 42, 68, .16);
+}
+
+.pv-img img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.pv-intro {
+    max-width: 44rem;
+    margin: 2rem auto 0;
+    text-align: center;
+}
+
+.pv-cta {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.dot-list {
+    list-style: none;
+}
+
+.dot-list li {
+    position: relative;
+    padding: .4rem 0 .4rem 1.3rem;
+    color: #e3ebf3;
+}
+
+.dot-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .95rem;
+    width: .5rem;
+    height: .5rem;
+    background: var(--gold);
+    border-radius: 50%;
+}
+
+/* ---- IEO: image left, text right, chips ---- */
+.pv-a {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    margin-top: 2.4rem;
+}
+
+.chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin: 0 0 1.6rem;
+}
+
+.chips li {
+    padding: .4rem 1rem;
+    background: var(--tint);
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+/* ---- LSE: banner with image behind text + 4-step flow ---- */
+.pv-b-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 20rem;
+    margin-top: 2.4rem;
+    overflow: hidden;
+    /* background: var(--navy); */
+    border-radius: 1.5rem;
+}
+
+.pv-b-hero img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 85% 50%;
+}
+
+.pv-b-hero::after {
+    /* text ke peeche gehra parda */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--navy) 35%, rgba(198, 212, 225, 0.35));
+}
+
+.pv-b-txt {
+    position: relative;
+    z-index: 1;
+    max-width: 34rem;
+    padding: 2.4rem;
+}
+
+.pv-b-txt .sec-sub {
+    color: var(--gold);
+}
+
+.pv-b-txt p {
+    color: #cfdbe8;
+}
+
+.flow {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.8rem;
+    margin-top: 1.6rem;
+}
+
+.flow li {
+    position: relative;
+    padding: 1.3rem 1.2rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-bottom: 4px solid var(--gold);
+    border-radius: 1rem;
+}
+
+.flow li:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    right: -1.45rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--crimson);
+}
+
+.flow h2 {
+    margin-bottom: .3rem;
+    font-size: 1.05rem;
+}
+
+.flow p {
+    margin: 0;
+    color: var(--muted);
+}
+
+/* ---- JEE Main: text left, framed image right, 3 subject cards ---- */
+.pv-c {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    margin-top: 2.4rem;
+}
+
+.pv-frame {
+    position: relative;
+}
+
+.pv-frame::before {
+    content: "";
+    position: absolute;
+    inset: 1.1rem -1.1rem -1.1rem 1.1rem;
+    border: 3px solid var(--gold);
+    border-radius: 1.5rem;
+}
+
+.pv-frame .pv-img {
+    position: relative;
+    z-index: 1;
+}
+
+.subj3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+    margin-top: 3.2rem;
+}
+
+.subj3>div {
+    padding: 1.4rem 1.5rem;
+    background: var(--tint);
+    border-left: 5px solid var(--gold);
+    border-radius: 1rem;
+}
+
+.subj3>div:nth-child(2) {
+    border-left-color: var(--navy);
+}
+
+.subj3>div:nth-child(3) {
+    border-left-color: var(--crimson);
+}
+
+.subj3 h2 {
+    margin-bottom: .3rem;
+    font-size: 1.2rem;
+}
+
+.subj3 p {
+    margin: 0;
+    color: var(--muted);
+}
+
+/* ---- JEE Main + Advanced: two cards with a round image between ---- */
+.vs {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    margin-top: 2.4rem;
+}
+
+.vs-card {
+    padding: 1.6rem;
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 1.2rem;
+}
+
+.vs-card h2 {
+    margin-bottom: .6rem;
+    font-size: 1.3rem;
+}
+
+.vs-card.adv {
+    border-top: 4px solid var(--gold);
+}
+
+.vs-mid {
+    width: 9rem;
+    height: 9rem;
+    overflow: hidden;
+    border: 4px solid var(--gold);
+    border-radius: 50%;
+}
+
+.vs-mid img {
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---- NEET: expandable list left, arch image right ---- */
+.pv-e {
+    display: grid;
+    grid-template-columns: 1.1fr .8fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    margin-top: 2.4rem;
+}
+
+.acc {
+    margin: 0 0 1.8rem;
+    border-top: 1px solid var(--line);
+}
+
+.acc details {
+    border-bottom: 1px solid var(--line);
+}
+
+.acc summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .95rem 0;
+    font-weight: 700;
+    color: var(--navy);
+    list-style: none;
+    cursor: pointer;
+}
+
+.acc summary::-webkit-details-marker {
+    display: none;
+}
+
+.acc summary::after {
+    content: "+";
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--crimson);
+}
+
+.acc details[open] summary::after {
+    content: "−";
+}
+
+.acc details p {
+    margin: 0 0 1rem;
+    color: var(--muted);
+}
+
+.arch {
+    border-radius: 50% 50% 1.5rem 1.5rem / 32% 32% 1.5rem 1.5rem;
+}
+
+.arch img {
+    aspect-ratio: 3 / 4;
+}
+
+/* ---- Class 8 to 12: staircase ---- */
+.stairs {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: .8rem;
+    align-items: end;
+    margin-top: 2.4rem;
+    padding: 2rem 2rem 0;
+    overflow: hidden;
+    background: var(--navy);
+    border-radius: 1.5rem;
+}
+
+.stairs-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: .3;
+}
+
+.step {
+    position: relative;
+    z-index: 1;
+    padding: 1rem;
+    background: #fff;
+    border-radius: .8rem .8rem 0 0;
+    color: var(--navy);
+}
+
+.step b,
+.step span {
+    display: block;
+}
+
+.step b {
+    font-size: 1.15rem;
+}
+
+.step span {
+    font-size: .9rem;
+    color: var(--muted);
+}
+
+.step:nth-child(2) {
+    min-height: 7rem;
+}
+
+.step:nth-child(3) {
+    min-height: 9.5rem;
+}
+
+.step:nth-child(4) {
+    min-height: 12rem;
+}
+
+.step:nth-child(5) {
+    min-height: 14.5rem;
+}
+
+.step:nth-child(6) {
+    min-height: 17rem;
+    background: var(--gold);
+}
+
+.step:nth-child(6) span {
+    color: var(--navy);
+}
+
+@media (max-width: 900px) {
+
+    .pv-a,
+    .pv-c,
+    .pv-e {
+        grid-template-columns: 1fr;
+    }
+
+    .pv-frame {
+        margin: 0 1.1rem 1.1rem 0;
+    }
+
+    .pv-frame::before {
+        inset: 1.1rem -1.1rem -1.1rem 1.1rem;
+    }
+
+    .arch {
+        max-width: 22rem;
+        margin-inline: auto;
+    }
+
+    .flow {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .flow li:nth-child(2)::after {
+        display: none;
+    }
+
+    .subj3 {
+        grid-template-columns: 1fr;
+    }
+
+    .vs {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
+    .vs-card {
+        width: 100%;
+    }
+
+    .vs-mid {
+        width: 7rem;
+        height: 7rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .flow {
+        grid-template-columns: 1fr;
+    }
+
+    .flow li::after {
+        display: none;
+    }
+
+    .pv-b-txt {
+        padding: 1.6rem;
+    }
+
+    .stairs {
+        grid-template-columns: 1fr;
+        padding: 1.2rem;
+    }
+
+    .step {
+        min-height: 0 !important;
+        border-radius: .8rem;
+    }
+}
+
+/* =====================================================================
+   FIX — style.css ke sabse neeche paste karein (baaki blocks ke baad).
+   Jab tak photo upload nahi hoti, image ki jagah halka neela box dikhta hai
+   aur layout bigadta nahi. Photo aate hi wo box apne aap photo se bhar jata hai.
+   ===================================================================== */
+.pv-img {
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(135deg, var(--navy), #1f4f7a);
+}
+
+.pv-img img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+}
+
+.arch {
+    aspect-ratio: 3 / 4;
+}
+
+.vs-mid {
+    background: linear-gradient(135deg, var(--navy), #1f4f7a);
+}
+
+/* =====================================================================
+   LOGO FIX (final) — style.css ke sabse neeche paste karein.
+   Gola pehle jaisa hi size ka rahta hai. Logo file milte hi logo gole ke andar aa jata hai.
+   Pehle wala "LOGO FIX" block (.logo-box wala) ab kaam ka nahi, use delete kar sakti hain.
+   ===================================================================== */
+.mono.has-logo {
+    /* padding: .75rem; */
+    /* background: #fff; */
+    /* border: 4px solid var(--navy); */
+    /* neela ring, jaise pehle neela gola tha */
+    overflow: hidden;
+}
+
+.mono.has-logo img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: contain;
+}
+
+/* Agar logo ke peeche poora neela rang hi chahiye (na ki safed), ye line badal dein:
+   .mono.has-logo { background: var(--navy); }
+   Lekin tab sirf safed ya transparent logos hi dikhenge. */
+
+/* =====================================================================
+   LSE ECONOMICS CHALLENGE — style.css ke sabse neeche paste karein
+   (pehle wala LSE CSS block ho to use hata kar ye paste karein)
+   ===================================================================== */
+.lse-gap {
+    margin-top: 3.2rem;
+}
+
+.lse-note {
+    margin-top: 2rem;
+    color: var(--muted);
+    font-size: .92rem;
+}
+
+.lse-note a {
+    font-weight: 600;
+    color: var(--gold-dark);
+    text-decoration: underline;
+}
+
+/* ---------- banner: left text + right key facts ---------- */
+.lse-hero {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 1rem;
+}
+
+.lse-hero .pv-b-txt {
+    max-width: none;
+}
+
+.lse-hero-facts {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .8rem;
+    margin: 1.6rem 1.6rem 1.6rem 0;
+    padding: 1.2rem;
+    background: rgba(15, 42, 68, .68);
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 1.2rem;
+    backdrop-filter: blur(.5rem);
+    -webkit-backdrop-filter: blur(.5rem);
+}
+
+.lse-hero-facts>div {
+    padding: .8rem .9rem;
+    background: rgba(255, 255, 255, .08);
+    border-left: 3px solid var(--gold);
+    border-radius: .7rem;
+}
+
+.lse-hero-facts>div:nth-child(even) {
+    border-left-color: #ff8da1;
+}
+
+.lse-hero-facts .wide {
+    grid-column: 1 / -1;
+}
+
+.lse-hero-facts dt {
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.lse-hero-facts dd {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #fff;
+}
+
+.lse-hero-facts small {
+    display: block;
+    font-size: .82rem;
+    color: #cfdbe8;
+}
+
+/* ---------- syllabus (left) + timeline (right) ---------- */
+.lse-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: start;
+    margin-top: 3.2rem;
+}
+
+.lse-cols .ap-sub {
+    margin-bottom: 1.4rem;
+}
+
+/* syllabus accordion (+ dabane par khulta hai; .acc style.css me pehle se hai) */
+.lse-acc .tick-list {
+    margin: 0 0 1rem;
+}
+
+/* ---------- vertical timeline ---------- */
+.lse-time {
+    list-style: none;
+    position: relative;
+    padding: 0 0 0 2.2rem;
+}
+
+.lse-time::before {
+    /* seedhi line */
+    content: "";
+    position: absolute;
+    left: .5rem;
+    top: .7rem;
+    bottom: .7rem;
+    width: 2px;
+    background: #cfd8e3;
+}
+
+.lse-time li {
+    position: relative;
+    padding-bottom: 1.9rem;
+}
+
+.lse-time li:last-child {
+    padding-bottom: 0;
+}
+
+.lse-time li::before {
+    /* gola */
+    content: "";
+    position: absolute;
+    left: -2.25rem;
+    top: .3rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    background: #fff;
+    border: 3px solid var(--navy);
+    border-radius: 50%;
+}
+
+.lse-time li:first-child::before {
+    background: var(--gold);
+    border-color: var(--gold-dark);
+}
+
+.lse-time h2 {
+    margin: 0 0 .2rem;
+    font-size: 1.15rem;
+    line-height: 1.3;
+}
+
+.lse-time p {
+    margin: 0;
+    color: var(--muted);
+}
+
+/* ---------- How Peak Potentia helps ---------- */
+.lse-help {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+    margin-top: 3.2rem;
+    padding: clamp(1.6rem, 4vw, 2.8rem);
+    background: linear-gradient(135deg, var(--navy), #1b4468);
+    border-left: .5rem solid var(--gold);
+    border-radius: 1.5rem;
+}
+
+.lse-help h2 {
+    margin-bottom: .6rem;
+    color: #fff;
+}
+
+.lse-help-txt p {
+    margin-bottom: 1.5rem;
+    color: #cfdbe8;
+}
+
+.lse-help-steps {
+    list-style: none;
+    counter-reset: h;
+    display: grid;
+    gap: .9rem;
+}
+
+.lse-help-steps li {
+    counter-increment: h;
+    position: relative;
+    padding: 1.1rem 1.2rem 1.1rem 4.2rem;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 1rem;
+}
+
+.lse-help-steps li::before {
+    content: counter(h, decimal-leading-zero);
+    position: absolute;
+    left: 1.1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--gold);
+}
+
+.lse-help-steps li:last-child::before {
+    color: #ff8da1;
+}
+
+.lse-help-steps h2 {
+    margin: 0 0 .15rem;
+    font-size: 1.05rem;
+}
+
+.lse-help-steps p {
+    margin: 0;
+    font-size: .93rem;
+    color: #cfdbe8;
+}
+
+@media (max-width: 900px) {
+    .lse-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .lse-hero-facts {
+        margin: 0 1.2rem 1.4rem;
+    }
+
+    .lse-hero::after {
+        background: rgba(15, 42, 68, .8);
+    }
+
+    .lse-help,
+    .lse-cols {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .lse-hero-facts {
+        grid-template-columns: 1fr;
+        margin: 0 1rem 1.2rem;
+    }
+
+    .lse-help-steps li {
+        padding-left: 3.6rem;
+    }
+}
+
+/* ---------- section ke naye order ke liye ---------- */
+.sec-title+.lse-help {
+    margin-top: 2.4rem;
+}
+
+.lse-help+.lse-hero {
+    margin-top: 3.2rem;
+}
+
+.lse-help-txt h2 {
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+}
+
+.lse-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 2rem;
+    margin-top: 3.2rem;
+    padding: clamp(1.6rem, 4vw, 2.6rem);
+    background: linear-gradient(135deg, var(--gold), #f0c04f);
+    border-radius: 1.5rem;
+}
+
+.lse-cta h2 {
+    margin-bottom: .4rem;
+}
+
+.lse-cta p {
+    max-width: 36rem;
+    margin: 0;
+    color: var(--navy);
+}
+
+.lse-cta-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem;
+}
+
+.lse-cta .btn-gold {
+    background: var(--navy);
+    color: #fff;
+}
+
+.lse-cta .btn-gold:hover {
+    background: var(--navy-2);
+}
+
+.lse-cta .btn-ghost {
+    border-color: var(--navy);
+    color: var(--navy);
+}
+
+.lse-cta .btn-ghost:hover {
+    background: rgba(15, 42, 68, .1);
+}
+
+@media (max-width: 640px) {
+    .lse-cta-btns .btn {
+        width: 100%;
+    }
+}
+
+/* =====================================================================
+   CRASH COURSE SECTION (naya layout) — style.css ke sabse neeche paste karein.
+   Pehle wala .cc-panel / .cc-card wala CSS ho to use hata dein.
+   ===================================================================== */
+.cc-note { margin-top: 1.6rem; color: var(--muted); }
+.cc-note a { font-weight: 700; color: var(--gold-dark); }
+.cc-note a:hover { color: var(--crimson); text-decoration: underline; }
+
+
+/* ---------- ticket (right) ---------- */
+.cc2-ticket {
+    position: relative;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 1.2rem;
+    box-shadow: 0 1.2rem 2.4rem rgba(15, 42, 68, .12);
+    transform: rotate(1.5deg);
+}
+.cc2-top { padding: 1.5rem 1.6rem 1.4rem; border-top: .45rem solid var(--crimson); border-radius: 1.2rem 1.2rem 0 0; }
+.cc2-lbl { display: block; font-size: .76rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cc2-date { display: block; margin: .1rem 0 .9rem; font-size: clamp(1.8rem, 3.6vw, 2.4rem); line-height: 1.1; color: var(--navy); }
+.cc2-left { display: flex; align-items: baseline; gap: .6rem; padding: .7rem 1rem; background: #fbf0d3; border-radius: .8rem; }
+.cc2-left strong { font-size: 1.8rem; line-height: 1; color: var(--crimson); }
+.cc2-left span   { font-weight: 600; color: #6b4e0c; }
+
+.cc2-bottom {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding: 1.4rem 1.6rem 1.5rem;
+    border-top: 2px dashed #c9d4e0;        /* katne wali dotted line */
+}
+.cc2-bottom::before, .cc2-bottom::after {  /* ticket ke side ke gol cut */
+    content: "";
+    position: absolute;
+    top: -1.05rem;
+    width: 2rem;
+    height: 2rem;
+    background: var(--tint);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+}
+.cc2-bottom::before { left: -1.05rem; }
+.cc2-bottom::after  { right: -1.05rem; }
+.cc2-bottom b { display: block; line-height: 1.3; color: var(--navy); }
+
+/* ---------- text (left) ---------- */
+.cc3 { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; margin-top: 2.6rem; }
+.cc3-open {
+    display: inline-block;
+    margin-bottom: 1rem;
+    padding: .35rem 1rem;
+    background: var(--crimson);
+    border-radius: 99px;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #fff;
+}
+.cc3-txt h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); }
+.cc3-txt p  { max-width: 30rem; font-size: 1.05rem; }
+.cc3-boards { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.2rem 0 1.8rem; }
+.cc3-boards li {
+    padding: .35rem .95rem;
+    background: #fff;
+    border: 2px solid var(--navy);
+    border-radius: 6px;
+    font-weight: 700;
+    letter-spacing: .03em;
+    color: var(--navy);
+}
+.cc3-btns { display: flex; flex-wrap: wrap; gap: .8rem; }
+
+/* ---------- subjects: numbered index ---------- */
+.cc3-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-top: 3.6rem; padding-bottom: .9rem; border-bottom: 3px solid var(--navy); }
+.cc3-head .ap-sub { margin: 0; }
+.cc3-head span { font-weight: 700; color: var(--crimson); }
+.cc3-subs { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 2.5rem; }
+.cc3-subs li {
+    counter-increment: s;
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid #cfd8e3;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--navy);
+}
+.cc3-subs li::before {
+    content: counter(s, decimal-leading-zero);
+    min-width: 2.1rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--gold-dark);
+}
+
+@media (max-width: 1000px) { .cc3-subs { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 900px) {
+    .cc3 { grid-template-columns: 1fr; }
+    .cc2-ticket { transform: none; max-width: 28rem; }
+}
+@media (max-width: 640px) {
+    .cc3-subs { grid-template-columns: 1fr; }
+    .cc2-bottom { grid-template-columns: 1fr; }
+    .cc3-btns .btn { width: 100%; }
+}
+
+
+/* =====================================================================
+   LOGO ROWS FIX v2 — chhote, sab ek size ke, naam ke upar nahi chadhte
+   ===================================================================== */
+.logo-card {
+    width: 12.5rem;
+    height: 12.5rem;
+    margin-right: 1rem;
+    padding: 1.4rem .8rem .8rem;
+    justify-content: flex-start;
+    gap: .9rem;
+    font-size: .92rem;
+}
+
+/* logo ka box: har logo isi size ke box mein fit hota hai */
+.logo-card .mono,
+.logo-card > img {
+    position: relative;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 8rem;
+    height: 5rem;
+    padding: 0;
+    overflow: hidden;
+    background: none;
+    border-radius: 0;
+    font-size: 1.6rem;
+}
+
+/* image box ke andar hi rahegi, bahar nahi nikal sakti */
+.logo-card .mono img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center;
+    mix-blend-mode: multiply;
+}
+
+.logo-card > img {
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+
+@media (max-width: 640px) {
+    .logo-card {
+        width: 10rem;
+        height: 10.5rem;
+        margin-right: .8rem;
+        padding: 1.1rem .6rem .6rem;
+        font-size: .85rem;
+    }
+
+    .logo-card .mono,
+    .logo-card > img {
+        width: 6.4rem;
+        height: 4rem;
+        font-size: 1.3rem;
+    }
+}
+
+/* =====================================================================
+   TEAM CARDS FIX — card par bio sirf 3 line, poora bio popup mein
+   ===================================================================== */
+.car-track.team-grid {
+    align-items: stretch;
+}
+
+.member .info {
+    padding: 1.2rem 1.3rem 1.4rem;
+}
+
+.member h2 {
+    margin-bottom: .2rem;
+}
+
+/* role: 2 line wala ho tab bhi sab cards ka bio ek line se shuru ho */
+.member .role {
+    min-height: 2.8em;
+    line-height: 1.4;
+    margin-bottom: .6rem;
+}
+
+/* bio: sirf 3 line, aage "..." */
+.member .bio {
+    flex: 0 0 auto;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    font-size: .95rem;
+    line-height: 1.6;
+}
+
+/* "View full profile" hamesha card ke neeche ek line mein */
+.member .more {
+    margin-top: auto;
+    padding-top: 1rem;
+}
+
+/* =====================================================================
+   TEAM CARDS v2 — kam height wale compact cards
+   ===================================================================== */
+#teamCar {
+    --cols: 4;
+    --car-gap: 1.1rem;
+}
+
+.car-track.team-grid {
+    justify-content: safe center;
+    padding: .6rem .2rem 1rem;
+}
+
+/* photo ka area: fixed chhoti height */
+.member .ph {
+    aspect-ratio: auto;
+    height: 9rem;
+}
+
+.member .ph img {
+    object-position: center top;   /* chehra upar se dikhe */
+}
+
+.member .avatar {
+    width: 3.6rem;
+    height: 3.6rem;
+    font-size: 1.3rem;
+}
+
+.member .info {
+    padding: .8rem .9rem 1rem;
+}
+
+.member h2 {
+    margin-bottom: 0;
+    font-size: 1rem;
+}
+
+.member .role {
+    min-height: 2.6em;
+    margin: .1rem 0 .4rem;
+    font-size: .82rem;
+    line-height: 1.3;
+}
+
+.member .bio {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    margin-bottom: 0;
+    font-size: .85rem;
+    line-height: 1.5;
+}
+
+.member .more {
+    padding-top: .6rem;
+    font-size: .85rem;
+}
+
+@media (max-width: 1000px) {
+    #teamCar { --cols: 2; }
+}
+
+@media (max-width: 640px) {
+    #teamCar { --cols: 1; }
+    .member .ph { height: 10rem; }
 }
